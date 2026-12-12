@@ -1,0 +1,1 @@
+{"background_color": "#0a1f44", "description": "繁體中文聖經閱讀器。每節一列，深淺底色交替。", "display": "standalone", "icons": [{"purpose": "any", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "zh-Hant", "name": "聖經閱讀器", "scope": ".", "short_name": "聖經閱讀器", "start_url": ".", "theme_color": "#0a1f44"}
