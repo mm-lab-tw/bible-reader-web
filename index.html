@@ -189,6 +189,7 @@ main{padding-top:calc(54px + env(safe-area-inset-top,0px))}
   <button id="bigger">A＋</button>
   <button id="themeBtn">夜間</button>
   <button id="bmBtn">書籤</button>
+  <button id="helpBtn" aria-label="使用說明" title="使用說明">?</button>
 </header>
 
 <div id="panelWrap"><div id="panelShade"></div><div id="panel"></div></div>
@@ -1060,6 +1061,7 @@ window.addEventListener("resize",function(){
 applySettings();
 if(!store.get("introSeen",false)){$("introHint").className="show"}
 $("introClose").onclick=function(){$("introHint").className="";store.set("introSeen",true)};
+$("helpBtn").onclick=function(){$("introHint").className="show"};
 if(firstRun){renderBooks();setView("books")}
 else{renderBottom();updateHeader();loadChapter()}
 </script>
