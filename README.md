@@ -11,3 +11,14 @@
 
 本專案與 Muse 協作而成，起因於不習慣改版後的 App 介面，
 也找不到其餘替代品，就做了一個自用。
+
+## 版本
+
+| 裝置 | 用法 | 連結 |
+| --- | --- | --- |
+| iPad／iPhone | Safari 打開，加入主畫面 | [網頁版](https://mm-lab-tw.github.io/bible-reader-web/) |
+| 電腦 | 瀏覽器直接開 | [網頁版](https://mm-lab-tw.github.io/bible-reader-web/) |
+| Android 手機／平板 | 下載 APK 安裝 | [Releases](https://github.com/mm-lab-tw/bible-reader-tw/releases) |
+
+兩個版本功能一樣，書籤存在各自的裝置上，不會互通。
+Android 版原始碼在 [bible-reader-tw](https://github.com/mm-lab-tw/bible-reader-tw)。
