@@ -33,7 +33,7 @@ border-radius:10px;padding:0 9px;height:38px;font-size:14px;font-weight:700;whit
 header button.iconbtn{padding:0 9px;line-height:0}
 #smaller,#bigger{font-size:13px;padding:0 8px}
 header button.iconbtn svg{width:19px;height:19px;display:block}
-@media (max-width:480px){header{gap:3px;padding:8px 5px}header .title{font-size:15px;gap:4px}header button{font-size:12px;padding:0 5px;height:34px}#smaller,#bigger{font-size:12px;padding:0 4px}header button.iconbtn{padding:0 5px}header button.iconbtn svg{width:17px;height:17px}}
+header.compact{gap:3px;padding:8px 5px}header.compact .title{font-size:15px;gap:4px}header.compact button{font-size:12px;padding:0 5px;height:34px}header.compact #smaller,header.compact #bigger{font-size:12px;padding:0 4px}header.compact button.iconbtn{padding:0 5px}header.compact button.iconbtn svg{width:17px;height:17px}
 @media (max-width:380px){header .title{font-size:16px}header button{font-size:13px;padding:6px 6px}
 header button.iconbtn{padding:5px 6px}header button.iconbtn svg{width:18px;height:18px}}
 #searchOverlay{position:fixed;inset:0;z-index:60;background:var(--bg);color:var(--text);display:none}
@@ -296,6 +296,14 @@ function setView(v){
  if(v==="reader")refreshBookmarkMarks();
  renderBottom();updateHeader();window.scrollTo(0,0);
 }
+function fitHeader(){
+ var h=document.querySelector("header"),t=$("headTitle");
+ h.classList.remove("compact");
+ requestAnimationFrame(function(){
+  var book=t.querySelector('span[data-act="book"]');
+  if(book&&book.scrollWidth>book.clientWidth+1)h.classList.add("compact");
+ });
+}
 function updateHeader(){
  var b=BOOKS[state.book];
  $("headTitle").classList.toggle("clickable",view==="reader"||view==="chapters");
@@ -304,6 +312,7 @@ function updateHeader(){
  else if(view==="chapters"){var cb=BOOKS[chapterBook];
    $("headTitle").textContent=cb[0]+" 共"+cb[2]+"章"}
  else $("headTitle").textContent="我的書籤";
+ fitHeader();
 }
 function navBtn(label,fn,on,cls){
  var b=document.createElement("button");b.textContent=label;
