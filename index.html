@@ -159,6 +159,19 @@ main{padding-top:calc(54px + env(safe-area-inset-top,0px))}
  .searchbar,#searchMsg,#searchResults{max-width:860px;margin-left:auto;margin-right:auto}
  header .title{font-size:20px}
 }
+
+@media (hover:hover) and (pointer:fine){
+ .verse:hover{box-shadow:inset 0 0 0 2px var(--border)}
+ .verse.selected:hover{box-shadow:inset 0 0 0 2px var(--check)}
+ header button:hover,nav.bottom button:hover,#actionbar button:hover,.searchbar button:hover{filter:brightness(1.25)}
+ .bookrow:hover,.bmrow:hover,.searchitem:hover{filter:brightness(.96)}
+ body.dark .bookrow:hover,body.dark .bmrow:hover,body.dark .searchitem:hover{filter:brightness(1.35)}
+ #panel .grid button:hover,#panel .books button:hover{filter:brightness(.95)}
+ body.dark #panel .grid button:hover,body.dark #panel .books button:hover{filter:brightness(1.3)}
+}
+#introHint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;width:min(620px,calc(100vw - 24px));background:var(--bar);color:var(--bar-text);border-radius:14px;padding:14px 16px;font-size:16px;font-weight:700;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.35);display:none}
+#introHint.show{display:block}
+#introHint button{float:right;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:6px 12px;font-size:15px;font-weight:800;cursor:pointer;margin-left:10px}
 </style>
 </head>
 <body>
@@ -202,6 +215,7 @@ main{padding-top:calc(54px + env(safe-area-inset-top,0px))}
 
 <nav class="bottom" id="bottomNav"></nav>
 <button id="loadHint"></button>
+<div id="introHint"><button id="introClose">知道了</button>點上面書卷名或章節可以換章，點經文可以選取複製或加書籤。電腦可用左右鍵換章、Ctrl+K 快速跳章。</div>
 <div id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">復原</button></div>
 
 <script>
@@ -1037,6 +1051,8 @@ window.addEventListener("resize",function(){
  },180);
 });
 applySettings();
+if(!store.get("introSeen",false)){$("introHint").className="show"}
+$("introClose").onclick=function(){$("introHint").className="";store.set("introSeen",true)};
 if(firstRun){renderBooks();setView("books")}
 else{renderBottom();updateHeader();loadChapter()}
 </script>
